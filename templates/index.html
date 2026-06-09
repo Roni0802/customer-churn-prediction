@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnShield AI - Customer Churn Analytics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>ChurnShield <span class="ai-badge">AI</span></span>
+        </div>
+        <p class="subtitle">Predictive Customer Retention Analytics for Telecom Providers</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="app-grid">
+        <!-- Left Column: Form Panel -->
+        <main class="form-panel">
+            <form action="/predict" method="post" id="predictionForm" class="churn-form">
+                
+                <!-- Section 1: Demographics -->
+                <div class="form-section card">
+                    <div class="section-header">
+                        <i class="fa-solid fa-users"></i>
+                        <h2>Customer Profile & Demographics</h2>
+                    </div>
+                    <div class="grid-2-col">
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select name="gender" id="gender" required>
+                                <option value="Male" {% if inputs and inputs.gender == 'Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if inputs and inputs.gender == 'Female' %}selected{% endif %}>Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="SeniorCitizen">Senior Citizen</label>
+                            <select name="SeniorCitizen" id="SeniorCitizen" required>
+                                <option value="0" {% if inputs and inputs.SeniorCitizen == 0 %}selected{% endif %}>No</option>
+                                <option value="1" {% if inputs and inputs.SeniorCitizen == 1 %}selected{% endif %}>Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Partner">Has Partner</label>
+                            <select name="Partner" id="Partner" required>
+                                <option value="No" {% if inputs and inputs.Partner == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.Partner == 'Yes' %}selected{% endif %}>Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Dependents">Has Dependents</label>
+                            <select name="Dependents" id="Dependents" required>
+                                <option value="No" {% if inputs and inputs.Dependents == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.Dependents == 'Yes' %}selected{% endif %}>Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Services -->
+                <div class="form-section card">
+                    <div class="section-header">
+                        <i class="fa-solid fa-cubes"></i>
+                        <h2>Subscribed Services</h2>
+                    </div>
+                    <div class="grid-3-col">
+                        <div class="form-group">
+                            <label for="PhoneService">Phone Service</label>
+                            <select name="PhoneService" id="PhoneService" required>
+                                <option value="Yes" {% if inputs and inputs.PhoneService == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if inputs and inputs.PhoneService == 'No' %}selected{% endif %}>No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="MultipleLines">Multiple Lines</label>
+                            <select name="MultipleLines" id="MultipleLines" required>
+                                <option value="No" {% if inputs and inputs.MultipleLines == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.MultipleLines == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No phone service" {% if inputs and inputs.MultipleLines == 'No phone service' %}selected{% endif %}>No phone service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="InternetService">Internet Service</label>
+                            <select name="InternetService" id="InternetService" required>
+                                <option value="Fiber optic" {% if inputs and inputs.InternetService == 'Fiber optic' %}selected{% endif %}>Fiber Optic</option>
+                                <option value="DSL" {% if inputs and inputs.InternetService == 'DSL' %}selected{% endif %}>DSL</option>
+                                <option value="No" {% if inputs and inputs.InternetService == 'No' %}selected{% endif %}>No Internet</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+                    <p class="section-subheading">Security & Add-on Features</p>
+
+                    <div class="grid-3-col">
+                        <div class="form-group">
+                            <label for="OnlineSecurity">Online Security</label>
+                            <select name="OnlineSecurity" id="OnlineSecurity" required>
+                                <option value="No" {% if inputs and inputs.OnlineSecurity == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.OnlineSecurity == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No internet service" {% if inputs and inputs.OnlineSecurity == 'No internet service' %}selected{% endif %}>No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="OnlineBackup">Online Backup</label>
+                            <select name="OnlineBackup" id="OnlineBackup" required>
+                                <option value="No" {% if inputs and inputs.OnlineBackup == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.OnlineBackup == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No internet service" {% if inputs and inputs.OnlineBackup == 'No internet service' %}selected{% endif %}>No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="DeviceProtection">Device Protection</label>
+                            <select name="DeviceProtection" id="DeviceProtection" required>
+                                <option value="No" {% if inputs and inputs.DeviceProtection == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.DeviceProtection == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No internet service" {% if inputs and inputs.DeviceProtection == 'No internet service' %}selected{% endif %}>No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="TechSupport">Tech Support</label>
+                            <select name="TechSupport" id="TechSupport" required>
+                                <option value="No" {% if inputs and inputs.TechSupport == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.TechSupport == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No internet service" {% if inputs and inputs.TechSupport == 'No internet service' %}selected{% endif %}>No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="StreamingTV">Streaming TV</label>
+                            <select name="StreamingTV" id="StreamingTV" required>
+                                <option value="No" {% if inputs and inputs.StreamingTV == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.StreamingTV == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No internet service" {% if inputs and inputs.StreamingTV == 'No internet service' %}selected{% endif %}>No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="StreamingMovies">Streaming Movies</label>
+                            <select name="StreamingMovies" id="StreamingMovies" required>
+                                <option value="No" {% if inputs and inputs.StreamingMovies == 'No' %}selected{% endif %}>No</option>
+                                <option value="Yes" {% if inputs and inputs.StreamingMovies == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No internet service" {% if inputs and inputs.StreamingMovies == 'No internet service' %}selected{% endif %}>No internet service</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Billing & Contract -->
+                <div class="form-section card">
+                    <div class="section-header">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <h2>Billing & Contract Details</h2>
+                    </div>
+                    <div class="grid-2-col">
+                        <div class="form-group">
+                            <label for="Contract">Contract Type</label>
+                            <select name="Contract" id="Contract" required>
+                                <option value="Month-to-month" {% if inputs and inputs.Contract == 'Month-to-month' %}selected{% endif %}>Month-to-month</option>
+                                <option value="One year" {% if inputs and inputs.Contract == 'One year' %}selected{% endif %}>One Year</option>
+                                <option value="Two year" {% if inputs and inputs.Contract == 'Two year' %}selected{% endif %}>Two Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="PaymentMethod">Payment Method</label>
+                            <select name="PaymentMethod" id="PaymentMethod" required>
+                                <option value="Electronic check" {% if inputs and inputs.PaymentMethod == 'Electronic check' %}selected{% endif %}>Electronic Check</option>
+                                <option value="Mailed check" {% if inputs and inputs.PaymentMethod == 'Mailed check' %}selected{% endif %}>Mailed Check</option>
+                                <option value="Bank transfer (automatic)" {% if inputs and inputs.PaymentMethod == 'Bank transfer (automatic)' %}selected{% endif %}>Bank Transfer (Auto)</option>
+                                <option value="Credit card (automatic)" {% if inputs and inputs.PaymentMethod == 'Credit card (automatic)' %}selected{% endif %}>Credit Card (Auto)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="PaperlessBilling">Paperless Billing</label>
+                            <select name="PaperlessBilling" id="PaperlessBilling" required>
+                                <option value="Yes" {% if inputs and inputs.PaperlessBilling == 'Yes' %}selected{% endif %}>Yes</option>
+                                <option value="No" {% if inputs and inputs.PaperlessBilling == 'No' %}selected{% endif %}>No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tenure">Tenure (Months): <span id="tenure-val">36</span></label>
+                            <input type="range" name="tenure" id="tenure" min="0" max="72" value="{% if inputs %}{{ inputs.tenure }}{% else %}36{% endif %}" class="range-slider" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-col" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label for="MonthlyCharges">Monthly Charges ($)</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                                <input type="number" name="MonthlyCharges" id="MonthlyCharges" step="0.01" min="0" placeholder="e.g. 64.85" value="{% if inputs %}{{ inputs.MonthlyCharges }}{% else %}65.00{% endif %}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="TotalCharges">Total Charges ($)</label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                                <input type="number" name="TotalCharges" id="TotalCharges" step="0.01" min="0" placeholder="e.g. 2350.10" value="{% if inputs %}{{ inputs.TotalCharges }}{% else %}2300.00{% endif %}" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    <span>Analyze Churn Risk</span>
+                    <i class="fa-solid fa-bolt"></i>
+                </button>
+            </form>
+        </main>
+
+        <!-- Right Column: Results Panel -->
+        <aside class="results-panel">
+            {% if result %}
+                <div class="results-card card {{ result_class }} animate-fade-in">
+                    <div class="results-header">
+                        <h2>Analytics Assessment</h2>
+                        <span class="badge {{ result_class }}">{{ result }}</span>
+                    </div>
+
+                    <!-- Visual Indicator Gauge -->
+                    <div class="gauge-container">
+                        <div class="risk-radial">
+                            <svg class="progress-ring" width="160" height="160">
+                                <circle class="progress-ring__background" stroke="rgba(255,255,255,0.05)" stroke-width="12" fill="transparent" r="70" cx="80" cy="80"/>
+                                <circle class="progress-ring__circle {{ result_class }}" stroke-width="12" fill="transparent" r="70" cx="80" cy="80" id="radialProgressCircle"/>
+                            </svg>
+                            <div class="risk-label">
+                                <span class="percent-val" id="probValText">{{ probability }}</span>
+                                <span class="risk-txt">Churn Risk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Analysis Details -->
+                    <div class="risk-breakdown">
+                        <h3>Risk Analysis & Insights</h3>
+                        <p class="summary-statement">
+                            {% if result_class == 'churn' %}
+                                This customer exhibits high-probability churn behaviors. Their profile indicates immediate retention intervention is recommended.
+                            {% else %}
+                                This customer exhibits low churn indicators. Standard promotional pricing and loyalty monitoring are recommended.
+                            {% endif %}
+                        </p>
+                        
+                        <div class="insight-tips">
+                            <div class="tip-title">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span>Suggested Action Plan</span>
+                            </div>
+                            <ul class="tips-list">
+                                {% if inputs.Contract == 'Month-to-month' %}
+                                    <li><i class="fa-solid fa-circle-arrow-right"></i> **Contract Upgrade**: Upgrade customer from Month-to-Month to a **1-Year or 2-Year Contract**. This is the highest-weight factor to reduce churn.</li>
+                                {% endif %}
+                                {% if inputs.InternetService == 'Fiber optic' %}
+                                    <li><i class="fa-solid fa-circle-arrow-right"></i> **Fiber QA**: Initiate a service health check. Fiber optic subscribers have high churn statistics, likely due to pricing friction or technical support issues.</li>
+                                {% endif %}
+                                {% if inputs.TechSupport == 'No' and inputs.InternetService != 'No' %}
+                                    <li><i class="fa-solid fa-circle-arrow-right"></i> **Tech Support Bundle**: Offer a complimentary tech support trial. Customers with internet service and no tech support are 3x more likely to churn.</li>
+                                {% endif %}
+                                {% if inputs.OnlineSecurity == 'No' and inputs.InternetService != 'No' %}
+                                    <li><i class="fa-solid fa-circle-arrow-right"></i> **Security Add-on**: Pitch **Online Security** suite to increase account stickiness.</li>
+                                {% endif %}
+                                {% if inputs.PaymentMethod == 'Electronic check' %}
+                                    <li><i class="fa-solid fa-circle-arrow-right"></i> **Auto-Pay Enrollment**: Offer a $5 bill credit for setting up **Credit Card or Bank Auto-Pay** to phase out manual Electronic Checks.</li>
+                                {% endif %}
+                                <li><i class="fa-solid fa-circle-arrow-right"></i> **Loyalty Rewards**: Keep monthly charges under review relative to tenure (currently ${{ inputs.MonthlyCharges }}/mo over {{ inputs.tenure }} months).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="results-card empty-state card animate-pulse">
+                    <div class="empty-icon-wrapper">
+                        <i class="fa-solid fa-chart-line-up"></i>
+                    </div>
+                    <h2>Awaiting Customer Data</h2>
+                    <p>Enter the customer's demographics, subscribed services, and contract details on the left panel, then click <strong>Analyze Churn Risk</strong> to run the predictive model.</p>
+                    <div class="empty-decorative-lines">
+                        <span class="line"></span>
+                        <span class="line short"></span>
+                    </div>
+                </div>
+            {% endif %}
+        </aside>
+    </div>
+</div>
+
+<script>
+    // Live update for tenure slider label
+    const tenureSlider = document.getElementById('tenure');
+    const tenureVal = document.getElementById('tenure-val');
+    if (tenureSlider && tenureVal) {
+        tenureVal.textContent = tenureSlider.value;
+        tenureSlider.addEventListener('input', () => {
+            tenureVal.textContent = tenureSlider.value;
+        });
+    }
+
+    // Set radial gauge progress
+    const circle = document.getElementById('radialProgressCircle');
+    if (circle) {
+        const radius = circle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        
+        const percent = parseFloat("{{ prob_percent | default(0) }}");
+        const offset = circumference - (percent / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+    }
+</script>
+</body>
+</html>
